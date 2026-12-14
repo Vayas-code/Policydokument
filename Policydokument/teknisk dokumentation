@@ -1,1 +1,41 @@
-detta ska ligga inne här Struktur, format och versionshantering Struktur, format och versionshantering 
+# Teknisk dokumentation: Nätverk & Linux-infrastruktur
+
+**Dokument-ID:** TEK-INF-001  
+**Senast uppdaterad:** 2026-12-14  
+**Ansvarig:** IT-avdelningen (Skrivbehörighet i GitLab)  
+
+---
+
+## 1. Nätverkssegmentering (VLAN & IP-plan)
+Nätverket är segmenterat för att separera klienttrafik, serverdrift och administration.
+
+| VLAN-ID | Namn | Subnät | Gateway | Syfte |
+| :--- | :--- | :--- | :--- | :--- |
+| **VLAN 10** | `SRV-NET` | `10.10.10.0/24` | `10.10.10.1` | Interna Linux-servrar (DNS, DHCP, Webb) |
+| **VLAN 20** | `CLIENT-NET` | `10.10.20.0/24` | `10.10.20.1` | Kontorsarbetsplatser och kassasystem |
+| **VLAN 99** | `MGMT-NET` | `10.10.99.0/24` | `10.10.99.1` | Administrationsnät (SSH-åtkomst till driftmiljö) |
+
+---
+
+## 2. Serveröversikt (Linux)
+
+| Värdnamn | IP-adress | OS | Roll / Tjänster | Kritiska konfigurationsfiler |
+| :--- | :--- | :--- | :--- | :--- |
+| `fw-core-01` | `10.10.10.1` | Debian 12 | Brandvägg & Routing (`nftables`) | `/etc/nftables.conf` |
+| `srv-dns-01` | `10.10.10.10` | Debian 12 | Primär DNS (`BIND9`) & DHCP | `/etc/bind/named.conf.local`, `/etc/dhcp/dhcpd.conf` |
+| `srv-dns-02` | `10.10.10.11` | Debian 12 | Sekundär DNS (`BIND9` slave) | `/etc/bind/named.conf.local` |
+| `srv-web-01` | `10.10.10.20` | Debian 12 | Internt bokningssystem (`Nginx`) | `/etc/nginx/sites-available/bokning` |
+
+---
+
+## 3. Brandväggsregler & Säkerhet
+* **SSH-åtkomst (TCP 22):** Endast tillåten från `VLAN 99 (MGMT-NET)`. Root-inloggning är spärrad (`PermitRootLogin no`) och endast nyckelbaserad inloggning tillåts.
+* **DNS-zonöverföring (AXFR):** Trafik mellan `srv-dns-01` och `srv-dns-02` är krypterad och autentiserad med **TSIG-nyckel**.
+* **Inaktivitet:** Samtliga SSH-sessioner kopplas automatiskt ned efter 10 minuters inaktivitet (`ClientAliveInterval 300`).
+
+---
+
+## 4. Krypterade hemligheter (`git-crypt`)
+Inga lösenord eller privata nycklar lagras i klartext. Följande filer i repot är krypterade med `git-crypt` och kräver dekrypteringsnyckel för att läsas:
+* `03-teknik/secrets/tsig-dns.key` – TSIG-nyckel för DNS-replikering.
+* `03-teknik/secrets/admin-credentials.md` – Sudo-lösenord och återställningsnycklar.

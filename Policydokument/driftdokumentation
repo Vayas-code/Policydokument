@@ -1,2 +1,18 @@
-detta ska ligga inne här Säkerhet och behörighet
+# Driftdokumentation (SOP): Ändringshantering, Backup & Felsökning
 
+**Dokument-ID:** SOP-DRIFT-001  
+**Senast uppdaterad:** 2026-12-14  
+**Målgrupp:** IT-avdelningen  
+
+---
+
+## 1. Rutin vid systemändringar (Change Management)
+Enligt policy `POL-IT-001` får inga ändringar göras i driftmiljön utan att dokumenteras i intern GitLab:
+
+1. Skapa en ny branch i GitLab för större ändringar (t.ex. `git checkout -b update-firewall-rules`).
+2. Genomför och testa ändringen i Linux- eller nätverksmiljön.
+3. Uppdatera berörd Markdown-fil. 
+4. Gör en commit med tydlig förklaring av **vad** som ändrats och **varför**:
+   ```bash
+   git add .
+   git commit -m "Lagt till brandväggsregel för ny kassasystem-server i VLAN 20"
