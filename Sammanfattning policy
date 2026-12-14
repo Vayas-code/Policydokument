@@ -1,0 +1,32 @@
+1. **Syfte**
+
+Syftet med dokumentationen är att det ska vara lätt att felsöka och smidigt vid överlämning.
+
+Se till att dokumentation blir korrekt och att alla har samma information.
+
+Innehållet: handover, drift/teknisk dokumentation
+
+2. **Struktur, format och versionshantering**
+
+Dokumentationen ska sparas i github för oss. Men företaget sparar på intern gitlab i deras egna miljö.
+
+Varje ändring i driftmiljön kräver en **commit** i Git med tydligt meddelande om *vad* som ändrats och *varför*. Större ändringar kräver Pull Request (PR) och granskning av en kollega innan merge till `main`.
+
+namnges likt github dokumentet
+
+3. **Säkerhet och behörighet**
+
+- Kryptering av känslig information. Du kan kryptera filerna direkt i git med exempelvis git-crypt.
+- Krav på starka lösenord
+- Aldrig lägga ut lösenord eller privata ssh nycklar okrypterat
+- Ledning får läsrättigheter och IT-avdelningen får skrivbehörigheter eftersom dom har hand om nätverket och it driften.
+- Utloggning vid inaktivitet
+- Regelbunden översikt av behörigheter och konton (tex gamla konsultkonton)
+
+4. **Rutin och checklista för driftöverlämning**
+
+Syftet med överlämningsrutiner är att säkerställa att mottagande IT-personal har tillräcklig information och behörighet för att kunna ta över driften.
+
+- Dokumentation, se till att allt är up to date
+- Verifierings kontroll. Kolla att allt är up and running. Verifiera att mottagaren har allt den behöver
+- Information - Kända problem risker
