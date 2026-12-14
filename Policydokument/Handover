@@ -1,1 +1,19 @@
-checklista för driftöverlämning
+# Rutin och checklista för driftsöverlämning (Handover)
+
+## Syfte
+
+Syftet med överlämningsrutinen är att säkerställa att mottagande IT-personal har tillräcklig information och behörighet för att kunna ta över driften.
+
+## Genomförande av överlämning
+
+Följande punkter ska genomföras vid en överlämning:
+
+1. **Dokumentation:** Kontrollera att teknisk dokumentation och driftrutiner är uppdaterade och tillgängliga.
+
+2. **Verifiering:** Kontrollera att servrar, nätverk och viktiga tjänster fungerar som förväntat.
+
+3. **Information:** Gå igenom kända problem, risker och pågående arbeten.
+
+4. **Behörighet:** Säkerställ att mottagande personal har fått rätt behörigheter och tillgång till nödvändiga system.
+
+5. **Godkännande:** Genomför en gemensam genomgång och låt både överlämnande och mottagande personal bekräfta överlämningen.
