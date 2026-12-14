@@ -11,7 +11,7 @@ Enligt policy `POL-IT-001` får inga ändringar göras i driftmiljön utan att d
 
 1. Skapa en ny branch i GitLab för större ändringar (t.ex. `git checkout -b update-firewall-rules`).
 2. Genomför och testa ändringen i Linux- eller nätverksmiljön.
-3. Uppdatera berörd Markdown-fil under `03-teknik/` eller `04-drift/`.
+3. Uppdatera berörd Markdown-fil. 
 4. Gör en commit med tydlig förklaring av **vad** som ändrats och **varför**:
    ```bash
    git add .
